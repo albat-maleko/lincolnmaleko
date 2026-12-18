@@ -218,9 +218,38 @@ form select:focus {
 }
 
 .service-table {
-    border-radius: 8px;
+    width: 100%;
+    margin-top: 44px;
+    border: 1px solid var(--line);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    background: #f8f5ef;
+    box-shadow: 0 14px 34px rgba(16, 17, 20, 0.08);
     overflow: hidden;
 }
+.service-table caption {
+    margin-bottom: 14px;
+    color: var(--soft-ink);
+    font-size: 0.82rem;
+    text-align: left;
+}
+.service-table th,
+.service-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+.service-table th {
+    border-bottom: 0;
+    background: var(--page-ink);
+    color: #fff;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.service-table tbody tr:last-child td { border-bottom: 0; }
+.service-table tbody td:first-child { font-weight: 800; }
 .service-table tbody tr {
     transition: background 0.2s ease, color 0.2s ease;
 }
@@ -442,7 +471,38 @@ form select:focus {
     .hero { padding-top: 160px; }
     .hero-actions { flex-direction: column; align-items: flex-start; }
     .hero-badges { gap: 8px; }
-    .service-table { display: block; overflow-x: auto; }
+    .service-table {
+        display: block;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+    .service-table thead { display: none; }
+    .service-table tbody { display: grid; gap: 12px; }
+    .service-table tbody tr {
+        display: grid;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #f8f5ef;
+        box-shadow: 0 8px 20px rgba(16, 17, 20, 0.06);
+        overflow: hidden;
+    }
+    .service-table tbody td {
+        display: grid;
+        grid-template-columns: 42% 58%;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+    }
+    .service-table tbody td::before {
+        content: attr(data-label);
+        color: var(--soft-ink);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
     .reveal { opacity: 1; transform: none; }
 }
 
