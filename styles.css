@@ -393,7 +393,7 @@
         @media (max-width: 760px) {
             .wrap { width: min(100% - 32px, 1120px); }
             .nav { min-height: 74px; }
-            .holiday-ribbon { top: 82px; min-height: 38px; padding: 0 16px; gap: 8px; font-size: 0.62rem; }
+            .holiday-ribbon { top: 108px; min-height: 38px; padding: 0 16px; gap: 8px; font-size: 0.62rem; }
             .holiday-ribbon span:last-child { display: none; }
             .nav-links { gap: 13px; }
             .nav-links a { font-size: 0.74rem; }
