@@ -1,8 +1,8 @@
 /* Modern interaction layer for Maleko's single-page site. */
 :root {
-    --accent: #f05a28;
-    --accent-strong: #c94318;
-    --accent-soft: rgba(240, 90, 40, 0.14);
+    --accent: #d5b35c;
+    --accent-strong: #a6212d;
+    --accent-soft: rgba(213, 179, 92, 0.16);
     --surface: #f5f1e8;
     --surface-raised: #fffdf8;
     --page-ink: #101114;
@@ -233,6 +233,22 @@ form select:focus {
     grid-template-columns: 1.2fr 0.8fr;
     align-items: center;
     gap: 28px;
+}
+
+.hero-panel {
+    border-color: rgba(213, 179, 92, 0.34);
+    background:
+        linear-gradient(145deg, rgba(166,33,45,0.16), rgba(16,55,38,0.38)),
+        rgba(12,12,16,0.52);
+}
+
+.hero-panel::before {
+    background: rgba(213,179,92,0.22);
+}
+
+.panel-badge {
+    background: linear-gradient(135deg, #d5b35c, #fff1b8);
+    box-shadow: 0 12px 30px rgba(213,179,92,0.18);
 }
 .hero-content { max-width: 720px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }

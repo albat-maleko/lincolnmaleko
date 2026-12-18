@@ -3,8 +3,8 @@
             --ink: #101114;
             --paper: #f5f1e8;
             --sand: #ded6c8;
-            --orange: #f05a28;
-            --orange-dark: #c94318;
+            --orange: #d5b35c;
+            --orange-dark: #a6212d;
             --muted: #6c6d70;
             --line: rgba(16, 17, 20, 0.14);
             --radius: 20px;
@@ -86,6 +86,8 @@
         .nav-links a:hover { color: var(--orange); }
 
         .hero {
+            position: relative;
+            overflow: hidden;
             min-height: 740px;
             display: grid;
             align-items: end;
@@ -94,6 +96,52 @@
             background:
                 linear-gradient(90deg, rgba(11, 12, 14, 0.92) 0%, rgba(11, 12, 14, 0.7) 45%, rgba(11, 12, 14, 0.23) 100%),
                 url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=90') center/cover;
+        }
+
+        .hero::before {
+            position: absolute;
+            inset: 76px 0 0;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255,255,255,0.9) 0 1px, transparent 2px),
+                radial-gradient(circle at 31% 12%, rgba(213,179,92,0.9) 0 1px, transparent 2px),
+                radial-gradient(circle at 58% 20%, rgba(255,255,255,0.72) 0 1px, transparent 2px),
+                radial-gradient(circle at 79% 14%, rgba(213,179,92,0.8) 0 1.5px, transparent 3px),
+                radial-gradient(circle at 91% 31%, rgba(255,255,255,0.75) 0 1px, transparent 2px);
+            background-size: 180px 180px, 220px 220px, 260px 260px, 300px 300px, 340px 340px;
+            content: '';
+            pointer-events: none;
+        }
+
+        .holiday-ribbon {
+            position: absolute;
+            top: 76px;
+            right: 0;
+            left: 0;
+            z-index: 2;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            border-bottom: 1px solid rgba(213,179,92,0.28);
+            background: linear-gradient(90deg, rgba(166,33,45,0.94), rgba(16,55,38,0.94));
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .holiday-ribbon-star {
+            color: #f0cf73;
+            font-size: 0.9rem;
+        }
+
+        .hero-layout {
+            position: relative;
+            z-index: 1;
         }
 
         .hero-content { max-width: 720px; }
@@ -345,6 +393,8 @@
         @media (max-width: 760px) {
             .wrap { width: min(100% - 32px, 1120px); }
             .nav { min-height: 74px; }
+            .holiday-ribbon { top: 82px; min-height: 38px; padding: 0 16px; gap: 8px; font-size: 0.62rem; }
+            .holiday-ribbon span:last-child { display: none; }
             .nav-links { gap: 13px; }
             .nav-links a { font-size: 0.74rem; }
             .nav-links li:nth-child(2), .nav-links li:nth-child(3) { display: none; }

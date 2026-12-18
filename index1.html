@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Maleko Design Agency creates bold visual identities for motorcycle riders, clubs, and events.">
     <meta name="theme-color" content="#101114">
-    <title>Maleko Design Agency | Built for Riders</title>
+    <title>Maleko Design Agency | Christmas &amp; New Year Edition</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="modern-interactions.css">
 </head>
@@ -29,11 +29,16 @@
 
     <main id="main">
         <section class="hero" id="hero">
+            <div class="holiday-ribbon" aria-label="Holiday season">
+                <span>Christmas &amp; New Year 2026</span>
+                <span class="holiday-ribbon-star" aria-hidden="true">✦</span>
+                <span>Celebrate with bold design</span>
+            </div>
             <div class="wrap hero-layout">
                 <div class="hero-content">
-                    <p class="eyebrow" id="heroEyebrow">Visual identity for the road</p>
-                    <h1 id="heroTitle">Built for riders with something to say.</h1>
-                    <p class="hero-copy" id="heroCopy">Maleko Design Agency creates sharp, memorable branding for motorcycle riders, clubs, and events that refuse to blend in.</p>
+                    <p class="eyebrow" id="heroEyebrow">The festive collection is live</p>
+                    <h1 id="heroTitle">Make the season unmistakably yours.</h1>
+                    <p class="hero-copy" id="heroCopy">Celebrate Christmas and the New Year with premium rider, club and event designs made to shine on every road.</p>
                     <div class="hero-actions">
                         <a class="button" href="#contact">Start a project</a>
                         <a class="button button-outline" href="#services">Explore services</a>
@@ -400,9 +405,9 @@
                 const hero = document.getElementById('hero');
                 const showSlide = () => {
                     const slide = slides[index];
-                    updateText('heroEyebrow', slide.label || 'Visual identity for the road');
-                    updateText('heroTitle', slide.title || 'Built for riders with something to say.');
-                    updateText('heroCopy', slide.description || 'Maleko Design Agency creates sharp, memorable branding for motorcycle riders, clubs, and events that refuse to blend in.');
+                    updateText('heroEyebrow', slide.label || 'The festive collection is live');
+                    updateText('heroTitle', slide.title || 'Make the season unmistakably yours.');
+                    updateText('heroCopy', slide.description || 'Celebrate Christmas and the New Year with premium rider, club and event designs made to shine on every road.');
                     if (slide.imageUrl) hero.style.backgroundImage = `linear-gradient(90deg, rgba(11, 12, 14, 0.82) 0%, rgba(11, 12, 14, 0.32) 55%, rgba(11, 12, 14, 0.7) 100%), url("${slide.imageUrl}")`;
                 };
                 showSlide();
