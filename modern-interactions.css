@@ -220,13 +220,9 @@ form select:focus {
 .service-table {
     width: 100%;
     margin-top: 44px;
-    border: 1px solid var(--line);
     border-collapse: separate;
-    border-spacing: 0;
-    border-radius: 14px;
-    background: #f8f5ef;
-    box-shadow: 0 14px 34px rgba(16, 17, 20, 0.08);
-    overflow: hidden;
+    border-spacing: 0 10px;
+    background: transparent;
 }
 .service-table caption {
     margin-bottom: 14px;
@@ -236,24 +232,60 @@ form select:focus {
 }
 .service-table th,
 .service-table td {
-    padding: 16px 18px;
-    border-bottom: 1px solid var(--line);
+    padding: 18px 22px;
     text-align: left;
 }
 .service-table th {
-    border-bottom: 0;
+    padding-top: 14px;
+    padding-bottom: 14px;
     background: var(--page-ink);
     color: #fff;
     font-size: 0.78rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
-.service-table tbody tr:last-child td { border-bottom: 0; }
-.service-table tbody td:first-child { font-weight: 800; }
-.service-table tbody tr {
-    transition: background 0.2s ease, color 0.2s ease;
+.service-table th:first-child { border-radius: 10px 0 0 10px; }
+.service-table th:last-child { border-radius: 0 10px 10px 0; }
+.service-table tbody tr { background: var(--surface-raised); }
+.service-table tbody td {
+    border-top: 1px solid rgba(16, 17, 20, 0.08);
+    border-bottom: 1px solid rgba(16, 17, 20, 0.08);
 }
-.service-table tbody tr:hover { background: var(--accent-soft); }
+.service-table tbody td:first-child {
+    width: 42%;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px 0 0 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+.service-table tbody td:last-child {
+    border-right: 1px solid rgba(16, 17, 20, 0.08);
+    border-radius: 0 10px 10px 0;
+}
+.service-price {
+    color: var(--accent-strong);
+    font-size: 1.12rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.service-timeline {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 12px;
+    border: 1px solid var(--accent-soft);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.service-table tbody tr {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.service-table tbody tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(16, 17, 20, 0.1);
+}
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
@@ -473,27 +505,44 @@ form select:focus {
     .hero-badges { gap: 8px; }
     .service-table {
         display: block;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
+        border-spacing: 0;
+    }
+    .service-table caption {
+        display: block;
+        width: 100%;
     }
     .service-table thead { display: none; }
     .service-table tbody { display: grid; gap: 12px; }
     .service-table tbody tr {
         display: grid;
-        border: 1px solid var(--line);
+        margin-bottom: 12px;
+        border: 1px solid rgba(16, 17, 20, 0.1);
         border-radius: 12px;
-        background: #f8f5ef;
+        background: var(--surface-raised);
         box-shadow: 0 8px 20px rgba(16, 17, 20, 0.06);
         overflow: hidden;
+        transition: none;
     }
     .service-table tbody td {
         display: grid;
-        grid-template-columns: 42% 58%;
+        grid-template-columns: minmax(100px, 42%) 1fr;
         align-items: center;
         gap: 12px;
         padding: 12px 14px;
+        border: 0;
+        border-bottom: 1px solid rgba(16, 17, 20, 0.08);
+        border-radius: 0;
+        font-size: 0.94rem;
+    }
+    .service-table tbody td:first-child {
+        width: auto;
+        border-left: 0;
+        border-bottom: 1px solid rgba(16, 17, 20, 0.08);
+        font-size: 1rem;
+    }
+    .service-table tbody td:last-child {
+        border-right: 0;
+        border-bottom: 0;
     }
     .service-table tbody td::before {
         content: attr(data-label);
@@ -504,6 +553,7 @@ form select:focus {
         text-transform: uppercase;
     }
     .reveal { opacity: 1; transform: none; }
+    .service-price { font-size: 1rem; }
 }
 
 @media (hover: none) {
